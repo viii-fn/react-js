@@ -16,14 +16,17 @@ function App() {
     </li>
   );
   const [counter, setCounter] = useState(0);  
-  setTimeout(() => {
+  function updateCounter() {
     setCounter(counter + 1);
-  }, 200);
+  }
 
   return (
     <>
       <h1>React with Javascript</h1>
       {productList}
+      <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
+      <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
+      <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
       <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
     </>
   )
