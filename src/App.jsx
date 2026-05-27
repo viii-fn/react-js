@@ -1,6 +1,17 @@
 import { useState } from 'react'
 import './App.css'
 
+function MyButton() {
+  const [counter, setCounter] = useState(0);  
+  function updateCounter() {
+    setCounter(counter + 1);
+  }
+
+  return (
+    <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
+  )
+}
+
 function App() {
   const products = [
     { name: 'Macbook Pro', id: 1},
@@ -15,19 +26,15 @@ function App() {
       {product.name}
     </li>
   );
-  const [counter, setCounter] = useState(0);  
-  function updateCounter() {
-    setCounter(counter + 1);
-  }
 
   return (
     <>
       <h1>React with Javascript</h1>
       {productList}
-      <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
-      <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
-      <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
-      <button className='counter' onClick={updateCounter}>Number of times clicked: {counter} </button>
+      <MyButton />
+      <MyButton />
+      <MyButton />
+      <MyButton />
     </>
   )
 }
