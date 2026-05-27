@@ -22,10 +22,15 @@ function App() {
   ];
 
   const productList = products.map(product =>
-    <li key={product.id}>
+    <h2 key={product.id}>
       {product.name}
-    </li>
+    </h2>
   );
+
+  const [age, setAge] = useState(18);
+  function updateButton() {
+    setAge(age + 1);
+  }
 
   return (
     <>
@@ -34,7 +39,15 @@ function App() {
       <MyButton />
       <MyButton />
       <MyButton />
-      <MyButton />
+      <button onClick={updateButton} className='counter'>
+        My Age is {age}
+      </button>
+      <button onClick={updateButton} className='counter'>
+        My Age is {age}
+      </button>
+      <button onClick={updateButton} className='counter'>
+        My Age is {age}
+      </button>
     </>
   )
 }
